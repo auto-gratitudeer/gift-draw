@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>交换礼物 · 惊喜抽签</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+  :root{
+    --bg:#0f0b1a; --card:#191328; --card2:#221a36; --line:#3a2f55;
+    --txt:#f2ecff; --dim:#a99cc9; --gold:#ffd36e; --pink:#ff8fb1;
+    --ok:#7ee787; --bad:#ff6b81;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{margin:0;min-height:100%;background:var(--bg)}
+  body{
+    margin:0;
+    background:radial-gradient(1200px 700px at 50% -10%,#2b1d4d 0%,var(--bg) 55%);
+    background-attachment:fixed;
+    color:var(--txt); font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    padding:18px 16px calc(24px + env(safe-area-inset-bottom));
+    display:flex;justify-content:center;min-height:100vh;
+  }
+  .app{width:100%;max-width:560px}
+  header{text-align:center;margin:6px 0 18px}
+  h1{font-size:23px;margin:0 0 4px;letter-spacing:1px}
+  h1 .g{color:var(--gold)}
+  .sub{color:var(--dim);font-size:13px}
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  label.f{display:block;font-size:13px;color:var(--dim);margin:0 0 8px}
+  input{
+    width:100%;background:#0d0a16;border:1px solid var(--line);border-radius:10px;
+    color:var(--txt);padding:10px 12px;font-size:15px;font-family:inherit;outline:none;
+  }
+  input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,143,177,.15)}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1}
+  .mt{margin-top:12px}
+  button{
+    font-family:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);
+    background:#241b3a;color:var(--txt);padding:12px 16px;cursor:pointer;transition:.15s;
+  }
+  button:active{transform:scale(.98)}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.primary{
+    background:linear-gradient(135deg,#ff8fb1,#ffd36e);color:#2a1330;border:none;font-weight:700;
+    box-shadow:0 8px 22px rgba(255,143,177,.28);
+  }
+  button.ghost{background:transparent}
+  button.danger{background:transparent;border-color:rgba(255,107,129,.45);color:var(--bad);padding:8px 12px;font-size:14px;border-radius:10px}
+  button.big{width:100%;padding:16px;font-size:18px}
+  button.sm{padding:8px 12px;font-size:14px}
+  .hint{font-size:12.5px;color:var(--dim);margin:8px 0 0}
+  .err{color:var(--bad);font-size:13.5px;margin:10px 0 0}
+  .okmsg{color:var(--ok);font-size:13.5px;margin:10px 0 0}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+  .tag b{color:var(--gold)}
+  .center{text-align:center}
+
+  /* ---------- 后台表格 ---------- */
+  .thead{display:grid;grid-template-columns:1.1fr 1.5fr 40px;gap:8px;padding:0 2px 6px;font-size:12px;color:var(--dim)}
+  .trow{display:grid;grid-template-columns:1.1fr 1.5fr 40px;gap:8px;align-items:center;margin-bottom:8px}
+  .trow input{font-size:14.5px;padding:9px 10px}
+  .trow .del{
+    width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:10px;
+    background:transparent;border:1px solid var(--line);color:var(--dim);font-size:18px;line-height:1;
+  }
+  .trow .del:active{border-color:var(--bad);color:var(--bad)}
+
+  /* ---------- 抽签结果 ---------- */
+  .avatar{
+    width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#4a3672,#241a3d);border:1px solid var(--line);font-size:32px;
+  }
+  .giftname{
+    font-size:30px;line-height:1.25;font-weight:800;color:var(--gold);margin:8px 0 4px;
+    word-break:break-word;text-shadow:0 0 26px rgba(255,211,110,.35);
+    animation:pop .55s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;margin-top:6px}
+  .nbtn{
+    padding:13px 8px;font-size:15.5px;border-radius:12px;border:1px solid var(--line);
+    background:#1d1630;color:var(--txt);word-break:break-all;line-height:1.3;
+  }
+  .nbtn.hidden-gift{border-color:rgba(255,211,110,.28)}
+  .nbtn.done{background:rgba(126,231,135,.08);border-color:rgba(126,231,135,.35);color:var(--ok)}
+  .nbtn .mark{display:block;font-size:11px;color:var(--dim);margin-top:2px;font-weight:400}
+  .nbtn.done .mark{color:var(--ok)}
+  .lockedsum{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
+  footer{text-align:center;color:#5c5180;font-size:11.5px;margin-top:22px;line-height:1.7}
+  .hide{display:none!important}
+  .backlink{background:none;border:none;color:var(--pink);font-size:13px;padding:4px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============================================================
+       后台（主持人）：口令进入，表格维护人名 + 礼物名
+       ============================================================ -->
+  <section id="adminGate">
+    <header>
+      <h1>礼物抽签 · <span class="g">后台</span></h1>
+      <div class="sub">请输入口令</div>
+    </header>
+    <div class="card">
+      <input id="pw" type="password" inputmode="numeric" placeholder="口令" autocomplete="off">
+      <button id="pwGo" class="primary big mt">进入后台</button>
+      <p class="err hide" id="pwErr"></p>
+    </div>
+  </section>
+
+  <section id="admin" class="hide">
+    <header>
+      <h1>名单 · <span class="g">礼物名</span></h1>
+      <div class="sub">左边写人名，右边写他带来的礼物叫什么</div>
+    </header>
+
+    <div class="card">
+      <div class="thead"><span>人名</span><span>礼物名</span><span></span></div>
+      <div id="table"></div>
+      <button id="addRow" class="ghost mt" style="width:100%">＋ 新增一行</button>
+      <p class="err hide" id="adminErr"></p>
+      <p class="okmsg hide" id="adminOk"></p>
+    </div>
+
+    <div class="card">
+      <button id="save" class="primary big">保存并固定结果</button>
+      <p class="hint">
+        保存时会一次性算好「每个人拿走哪份礼物」，之后任何人都改不了、也不需要现场再抽。
+        保证：没有人拿到自己带来的那份。
+      </p>
+      <p class="hint">保存后结果就固定了。之后想改名单，改完再点一次保存，会重新生成一套新结果。</p>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>查看全部结果（仅主持人）</summary>
+        <div id="hostList" class="mt"></div>
+        <button id="copyAll" class="ghost mt" style="width:100%">复制全部结果</button>
+      </details>
+      <button id="reset" class="danger mt" style="width:100%">清空全部数据</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       抽签页（所有人）：点自己名字，揭晓已固定的结果
+       ============================================================ -->
+  <section id="draw" class="hide">
+    <header>
+      <h1>交换礼物 · <span class="g">惊喜抽签</span></h1>
+      <div class="sub">找到你的名字，点一下看结果</div>
+    </header>
+
+    <div class="card" id="drawCard">
+      <div id="namesWrap">
+        <label class="f">点自己的名字</label>
+        <div class="names" id="names"></div>
+        <div class="lockedsum" id="summary"></div>
+      </div>
+
+      <div id="resultWrap" class="hide center">
+        <div class="avatar">✨</div>
+        <p style="margin:4px 0 0;color:var(--dim);font-size:14px" id="resWho"></p>
+        <div class="giftname" id="resGift">—</div>
+        <p class="hint">这份礼物是谁带来的，只有送的人自己知道。</p>
+        <button id="backBtn" class="ghost mt" style="width:100%">看别人的名字</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    所有数据只保存在这台设备的浏览器里，不上传任何服务器。<br>
+    出问题随时用 <a href="?admin=1" style="color:var(--pink)">后台入口</a> 进入管理。
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+ * 设计要点
+ * ------------------------------------------------------------
+ * 1. 结果在「保存」时一次性算好并固定（错排：无人拿到自己的礼物）。
+ *    现场点击只是「揭晓」，不存在重新抽取，所以：
+ *      - 结果永远不会变
+ *      - 提交给本人的内容永远是对的
+ *      - 谁先点谁后点都不影响结果
+ * 2. 结果页只显示礼物名，不显示原主人。
+ * 3. 后台用口令保护；抽签页不设口令，谁都能点自己名字。
+ * 4. 点击前有「确认是本人」的确认，防误点 / 防止别人代点。
+ * 5. 已揭晓的人再点，直接显示同一个结果（不重滚）。
+ * ============================================================ */
+
+const ADMIN_PASS = '134621';      // 后台口令（主持人定好）
+const K_POOL = 'gift_draw_pool_v2';
+const K_UNLOCK = 'gift_draw_admin_unlocked';
+
+let pool = null;      // { rows:[{name,gift}], plan:{ 人名: 抽到的礼物名 }, lockedAt }
+
+/* ---------------- 工具 ---------------- */
+function randInt(max) {
+  if (max <= 0) return 0;
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(4294967296 / max) * max;
+  let x;
+  do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+  return x % max;
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const $ = s => document.querySelector(s);
+const show = (el, on) => el && el.classList.toggle('hide', !on);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------------- 持久化 ---------------- */
+function loadPool() {
+  try { pool = JSON.parse(localStorage.getItem(K_POOL)); } catch (e) { pool = null; }
+  if (!pool || !Array.isArray(pool.rows) || !pool.plan) pool = null;
+  return pool;
+}
+function savePool() {
+  try { localStorage.setItem(K_POOL, JSON.stringify(pool)); } catch (e) {}
+}
+// 只在内存里记录解锁状态：刷新页面 / 关标签页就重新要口令。
+// 不写 sessionStorage，避免"手机递出去后别人一刷新就进后台"。
+let adminUnlocked = false;
+function isAdminUnlocked() { return adminUnlocked; }
+function unlockAdmin() { adminUnlocked = true; }
+
+/* ---------------- 核心：错排 + 固定结果 ---------------- */
+/**
+ * 生成「每人拿走哪份礼物」的固定结果，返回 { 人名: 礼物名 }。
+ * 保证：任一人拿到的一定不是自己带来的那份。
+ */
+function buildFixedPlan(rows) {
+  const n = rows.length;
+  for (let t = 0; t < 5000; t++) {
+    const p = shuffle(Array.from({ length: n }, (_, i) => i));
+    if (p.every((v, i) => v !== i)) {
+      const plan = {};
+      rows.forEach((r, i) => { plan[r.name] = rows[p[i]].gift; });
+      return plan;
+    }
+  }
+  // 兜底：整体顺移一位，天然无人拿到自己的
+  const plan = {};
+  rows.forEach((r, i) => { plan[r.name] = rows[(i + 1) % n].gift; });
+  return plan;
+}
+
+function validateRows(rows) {
+  const cleaned = rows.map(r => ({ name: (r.name || '').trim(), gift: (r.gift || '').trim() }));
+  const filled = cleaned.filter(r => r.name || r.gift);
+  if (filled.length < 2) throw new Error('至少需要 2 行（2 个人和 2 份礼物）');
+  for (let i = 0; i < filled.length; i++) {
+    if (!filled[i].name) throw new Error(`第 ${i + 1} 行缺人名`);
+    if (!filled[i].gift) throw new Error(`第 ${i + 1} 行缺礼物名`);
+  }
+  const names = filled.map(r => r.name);
+  const dup = names.find((n, i) => names.indexOf(n) !== i);
+  if (dup) throw new Error(`人名重复：${dup}`);
+  return filled;
+}
+
+/** 保存并固定结果 */
+function commit(rows) {
+  const clean = validateRows(rows);
+  const plan = buildFixedPlan(clean);
+  pool = { rows: clean, plan, lockedAt: Date.now() };
+  savePool();
+  return pool;
+}
+
+/* ---------------- 测试接口 ---------------- */
+window.__engine = {
+  buildFixedPlan, validateRows, commit,
+  state: () => pool,
+  reset: () => { pool = null; try { localStorage.removeItem(K_POOL); } catch (e) {} },
+  ADMIN_PASS,
+};
+</script>
+
+<script>
+'use strict';
+/* ============================================================
+ * 界面
+ * ============================================================ */
+
+/* ---------------- 后台：表格 ---------------- */
+let draft = [];   // 编辑中的行
+
+function pushRow(list, name = '', gift = '') {
+  list.push({ name, gift });
+  renderTable();
+}
+
+function renderTable() {
+  const box = $('#table');
+  box.innerHTML = '';
+  draft.forEach((r, i) => {
+    const row = document.createElement('div');
+    row.className = 'trow';
+    row.innerHTML =
+      `<input class="in-name" placeholder="人名" value="${esc(r.name)}" data-i="${i}">` +
+      `<input class="in-gift" placeholder="礼物名" value="${esc(r.gift)}" data-i="${i}">` +
+      `<button class="del" data-i="${i}" title="删除这一行">×</button>`;
+    box.appendChild(row);
+  });
+  box.querySelectorAll('.in-name').forEach(el => el.addEventListener('input', e => {
+    draft[+e.target.dataset.i].name = e.target.value;
+  }));
+  box.querySelectorAll('.in-gift').forEach(el => el.addEventListener('input', e => {
+    draft[+e.target.dataset.i].gift = e.target.value;
+  }));
+  box.querySelectorAll('.del').forEach(el => el.addEventListener('click', e => {
+    draft.splice(+e.target.dataset.i, 1);
+    renderTable();
+  }));
+}
+
+function showGate() {
+  show($('#adminGate'), true);
+  show($('#admin'), false);
+  show($('#draw'), false);
+  $('#pw').value = '';
+  setMsg('#pwErr', '');
+  $('#pw').focus({ preventScroll: true });
+}
+
+function openAdmin() {
+  draft = pool ? pool.rows.map(r => ({ ...r })) : [];
+  if (!draft.length) { draft.push({ name: '', gift: '' }); draft.push({ name: '', gift: '' }); }
+  renderTable();
+  setMsg('#adminErr', ''); setMsg('#adminOk', '');
+  show($('#adminGate'), false);
+  show($('#admin'), true);
+  show($('#draw'), false);
+  renderHostList();
+  window.scrollTo(0, 0);
+}
+
+function setMsg(sel, msg, ok) {
+  const el = $(sel);
+  if (!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('hide', !msg);
+  el.classList.toggle('okmsg', !!ok);
+  el.classList.toggle('err', !ok);
+}
+
+/* ---------------- 抽签页 ---------------- */
+function openDraw() {
+  show($('#adminGate'), false);
+  show($('#admin'), false);
+  show($('#draw'), true);
+  renderNames();
+  show($('#namesWrap'), true);
+  show($('#resultWrap'), false);
+  window.scrollTo(0, 0);
+}
+
+function renderNames() {
+  const box = $('#names');
+  box.innerHTML = '';
+  if (!pool) { box.innerHTML = '<p class="hint">还没有名单，请主持人先进入后台维护。</p>'; $('#summary').textContent = ''; return; }
+  pool.rows.forEach(r => {
+    const b = document.createElement('button');
+    b.className = 'nbtn hidden-gift';
+    b.dataset.name = r.name;
+    b.innerHTML = `${esc(r.name)}<span class="mark">点我看结果</span>`;
+    b.addEventListener('click', () => reveal(r.name, b));
+    box.appendChild(b);
+  });
+  const n = pool.rows.length;
+  $('#summary').textContent = `共 ${n} 人 · 结果已锁定，不会变化`;
+}
+
+function reveal(name, btn) {
+  const gift = pool.plan[name];
+  if (!gift) return;
+  // 还没看过的，确认一次身份；看过的直接显示同一个结果
+  if (!btn.classList.contains('done')) {
+    if (!confirm(`确认你是「${name}」本人吗？\n确认后会显示你的结果。`)) return;
+    btn.classList.add('done');
+    btn.innerHTML = `${esc(name)}<span class="mark">已揭晓</span>`;
+  }
+  $('#resWho').textContent = `${name}，你拿到的礼物是`;
+  const g = $('#resGift');
+  g.textContent = gift;
+  g.style.animation = 'none';
+  void g.offsetWidth;
+  g.style.animation = '';
+  show($('#namesWrap'), false);
+  show($('#resultWrap'), true);
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- 主办人全表 ---------------- */
+function renderHostList() {
+  const box = $('#hostList');
+  if (!box) return;
+  if (!pool) { box.innerHTML = '<p class="hint">还没保存名单。</p>'; return; }
+  box.innerHTML = '';
+  const seen = getSeen();
+  pool.rows.forEach(r => {
+    const gift = pool.plan[r.name];
+    const own = r.gift;
+    const row = document.createElement('div');
+    row.className = 'item' + (seen[r.name] ? ' done' : '');
+    row.style.cssText = 'display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;background:#150f24;font-size:14px';
+    row.innerHTML = `<span style="color:var(--dim)">${esc(r.name)}</span>
+      <span style="text-align:right">${esc(gift)}${gift === own ? ' <b style="color:var(--bad)">⚠自己</b>' : ''}</span>`;
+    box.appendChild(row);
+  });
+}
+
+function getSeen() {
+  const o = {};
+  document.querySelectorAll('.nbtn.done').forEach(b => { o[b.dataset.name] = true; });
+  return o;
+}
+
+/* ---------------- 事件绑定 ---------------- */
+$('#pwGo').addEventListener('click', () => {
+  if ($('#pw').value.trim() === ADMIN_PASS) { unlockAdmin(); openAdmin(); }
+  else setMsg('#pwErr', '口令不对');
+});
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#pwGo').click(); });
+
+$('#addRow').addEventListener('click', () => pushRow(draft));
+
+$('#save').addEventListener('click', () => {
+  setMsg('#adminErr', '');
+  try {
+    commit(draft);
+    draft = pool.rows.map(r => ({ ...r }));
+    renderTable();
+    setMsg('#adminOk', `已保存，结果已固定（共 ${pool.rows.length} 人）。现在可以让大家点了。`, true);
+    renderHostList();
+  } catch (e) {
+    setMsg('#adminErr', e.message);
+  }
+});
+
+$('#reset').addEventListener('click', () => {
+  if (!confirm('确定清空所有名单和结果吗？这不可撤销。')) return;
+  window.__engine.reset();
+  draft = [{ name: '', gift: '' }, { name: '', gift: '' }];
+  renderTable();
+  setMsg('#adminOk', '已清空。', true);
+  renderHostList();
+});
+
+$('#copyAll').addEventListener('click', async () => {
+  if (!pool) return;
+  const txt = pool.rows.map(r => `${r.name}\t${pool.plan[r.name]}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); alert('已复制'); }
+  catch (e) { prompt('手动复制：', txt); }
+});
+
+$('#backBtn').addEventListener('click', () => {
+  renderNames();
+  show($('#namesWrap'), true);
+  show($('#resultWrap'), false);
+});
+
+/* ---------------- 启动路由 ----------------
+   规则：
+   - 带 ?admin=1：进后台（需口令）
+   - 本标签页已解锁过口令：停在后台
+   - 其余情况：直接进抽签页
+*/
+function boot() {
+  loadPool();
+  const wantAdmin = new URLSearchParams(location.search).get('admin') === '1';
+  if (wantAdmin || isAdminUnlocked()) { if (!isAdminUnlocked()) showGate(); else openAdmin(); }
+  else if (pool) openDraw();
+  else openAdmin();   // 还没名单，先去后台建
+}
+boot();
+</script>
+</body>
+</html>
