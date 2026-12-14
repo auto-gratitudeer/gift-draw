@@ -7,16 +7,15 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <style>
   :root{
-    --bg:#f4f9fc;          /* 页面底：极浅的雾蓝 */
+    --bg:#f4f9fc;
     --card:#ffffff;
     --line:#e3eef4;
     --line2:#d2e3ec;
-    --txt:#2b3a42;         /* 主文字：深青灰，不刺眼 */
-    --dim:#7b919c;         /* 次要文字 */
-    --brand:#6ec6e8;       /* 品牌浅蓝 */
+    --txt:#2b3a42;
+    --dim:#7b919c;
+    --brand:#6ec6e8;
     --brand-deep:#3fa9d4;
-    --mint:#8fe3cf;        /* 薄荷 */
-    --peach:#ffd6c2;       /* 淡蜜桃，点缀 */
+    --mint:#8fe3cf;
     --ok:#4cbf94;
     --bad:#ef7f8c;
     --shadow:0 6px 20px rgba(96,150,175,.10);
@@ -52,9 +51,6 @@
   input::placeholder{color:#a9bcc6}
   input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(110,198,232,.18);background:#fff}
   .mt{margin-top:12px}
-  /* 并排两个按钮 */
-  .btnrow{display:flex;gap:10px}
-  .btnrow>button{flex:1;padding:12px 0;font-size:16px}
   button{
     font-family:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line2);
     background:#fff;color:var(--txt);padding:12px 16px;cursor:pointer;transition:.15s;
@@ -67,26 +63,28 @@
   }
   button.ghost{background:#f7fbfd;border-color:var(--line2);color:var(--dim)}
   button.danger{background:#fff;border-color:#f6d3d7;color:var(--bad);font-size:14px;padding:9px 12px}
-  .btnrow>button.danger{font-size:16px;font-weight:600;padding:12px 0;border-color:#f3c4ca;background:#fff7f8}
   button.big{width:100%;padding:15px;font-size:17px}
   button.link{background:none;border:none;color:var(--brand-deep);font-size:13px;padding:4px;text-decoration:underline}
-  .hint{font-size:12.5px;color:var(--dim);margin:9px 0 0}
+  .hill{font-size:12.5px;color:var(--dim);margin:9px 0 0}
   .err{color:var(--bad);font-size:13.5px;margin:10px 0 0}
   .okmsg{color:var(--ok);font-size:13.5px;margin:10px 0 0}
   .center{text-align:center}
+  .hide{display:none!important}
 
-  /* ---------- 首页 ---------- */
+  /* 并排按钮 */
+  .btnrow{display:flex;gap:10px}
+  .btnrow>button{flex:1;padding:12px 0;font-size:16px}
+  .btnrow>button.danger{font-size:16px;font-weight:600;padding:12px 0;border-color:#f3c4ca;background:#fff7f8}
+
+  /* 首页 */
   .hero{text-align:center;padding:28px 20px 24px}
   .hero .big-emoji{font-size:46px;line-height:1;display:block;margin-bottom:12px}
   .hero p{color:var(--dim);font-size:14px;margin:0 0 22px}
-  .drawbtn{
-    padding:20px;font-size:19px;letter-spacing:3px;border-radius:16px;
-    box-shadow:0 10px 24px rgba(110,198,232,.38);
-  }
+  .drawbtn{padding:20px;font-size:19px;letter-spacing:3px;border-radius:16px;box-shadow:0 10px 24px rgba(110,198,232,.38)}
   .editentry{text-align:center;margin-top:6px}
   .editentry button{font-size:13px;padding:8px 14px;border-radius:10px}
 
-  /* ---------- 后台表格 ---------- */
+  /* 后台表格 */
   .thead{display:grid;grid-template-columns:1fr 1.5fr 38px;gap:8px;padding:0 2px 8px;font-size:12px;color:var(--dim)}
   .trow{display:grid;grid-template-columns:1fr 1.5fr 38px;gap:8px;align-items:center;margin-bottom:8px}
   .trow input{font-size:14.5px;padding:9px 11px}
@@ -96,49 +94,112 @@
   }
   .trow .del:hover{border-color:#f6d3d7;color:var(--bad)}
 
-  /* ---------- 抽签 ---------- */
-  .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;margin-top:4px}
-  .nbtn{
-    padding:14px 8px;font-size:15.5px;border-radius:13px;border:1px solid var(--line2);
-    background:#fbfdfe;color:var(--txt);word-break:break-all;line-height:1.3;
+  /* ---------- 抽签顺序表 ---------- */
+  .nowline{font-size:14px;color:var(--dim);margin-bottom:6px}
+  .nowline b{color:var(--txt);font-size:17px}
+  .orderbox{margin-top:18px}
+  .ordertitle{font-size:12.5px;color:#a9bcc6;margin-bottom:8px}
+  .orow{
+    display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;
+    border:1px solid transparent;margin-bottom:4px;font-size:14.5px;color:var(--dim);
   }
-  .nbtn .mark{display:block;font-size:11px;color:#a9bcc6;margin-top:3px;font-weight:400}
-  .nbtn.done{background:#f0fbf7;border-color:#c6ecdd;color:#2f8f6d}
-  .nbtn.done .mark{color:var(--ok)}
+  .orow .ono{
+    width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;
+    background:#eff7fb;color:var(--dim);font-size:13px;font-weight:700;
+  }
+  .orow .oname{flex:1;color:var(--txt)}
+  .orow .omark{font-size:12px;color:var(--ok)}
+  .orow.done{background:#f4fbf8;border-color:#dff3ea}
+  .orow.done .ono{background:#d8f2e6;color:#2f8f6d}
+  .orow.cur{background:#eef8ff;border-color:#cfe9fa}
+  .orow.cur .ono{background:var(--brand);color:#fff}
+  .orow.cur .omark{color:var(--brand-deep);font-weight:600}
+
+  /* ---------- 奖池罐子 ---------- */
+  .jardock{display:flex;justify-content:center;margin:10px 0 18px}
+  .jar{position:relative;width:178px;height:206px}
+  .jar-neck{
+    position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:96px;height:18px;border-radius:9px 9px 3px 3px;
+    background:linear-gradient(180deg,#eef9fe,#d3ecf7);border:2px solid #cfe8f3;border-bottom:none;
+  }
+  .jar-body{
+    position:absolute;left:0;right:0;top:14px;bottom:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(233,247,253,.92));
+    border:2px solid #cfe8f3;border-radius:20px 20px 32px 32px;
+    overflow:hidden;
+    box-shadow:inset 0 10px 24px rgba(150,200,220,.22), 0 10px 24px rgba(120,175,200,.14);
+  }
+  .jar-body::after{
+    content:'';position:absolute;left:13px;top:16px;width:20px;height:118px;border-radius:12px;
+    background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:.9;pointer-events:none;
+  }
+  .balls{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:7px;padding:14px 12px 16px}
+  .ball{width:24px;height:24px;border-radius:50%;box-shadow:inset -3px -3px 6px rgba(0,0,0,.07)}
+
+  @keyframes jarShake{
+    0%,100%{transform:rotate(0) translateY(0)}
+    25%{transform:rotate(-3.6deg) translateY(-3px)}
+    60%{transform:rotate(3.2deg) translateY(-5px)}
+    85%{transform:rotate(-1.4deg) translateY(-1px)}
+  }
+  .jar.shake{animation:jarShake .4s ease-in-out 0s 3}
+  @keyframes jiggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .jar.shake .ball{animation:jiggle .28s ease-in-out infinite}
+  .jar.shake .ball:nth-child(2n){animation-delay:.05s}
+  .jar.shake .ball:nth-child(3n){animation-delay:.11s}
+  .jar.shake .ball:nth-child(5n){animation-delay:-.07s}
+
+  /* 落球 */
+  .dropball{
+    position:absolute;left:50%;top:8px;width:58px;height:58px;margin-left:-29px;
+    z-index:5;pointer-events:none;
+  }
+  .dropball .half{
+    position:absolute;left:0;width:58px;height:29px;
+    background:radial-gradient(circle at 34% 24%,#ffffff,var(--ball,#8fd9ef) 68%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
+    transition:transform .5s cubic-bezier(.34,1.4,.5,1), opacity .5s ease;
+  }
+  .dropball .half.top{border-radius:29px 29px 3px 3px;top:0;box-shadow:inset 0 -3px 5px rgba(0,0,0,.07)}
+  .dropball .half.bottom{border-radius:3px 3px 29px 29px;top:29px}
+  .dropball.fall{animation:ballFall .68s cubic-bezier(.34,1.3,.52,1) forwards}
+  @keyframes ballFall{from{transform:translateY(0)}to{transform:translateY(122px)}}
+  .dropball.open .half.top{transform:translate(-12px,-48px) rotate(-18deg);opacity:0}
+  .dropball.open .half.bottom{transform:translate(12px,48px) rotate(18deg);opacity:0}
+
+  /* 结果 */
+  .winNo{font-size:14px;color:var(--dim)}
+  .winNo b{color:var(--txt)}
+  .giftname{
+    font-size:29px;line-height:1.28;font-weight:800;color:var(--brand-deep);margin:10px 0 8px;
+    word-break:break-word;animation:pop .55s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+  .winFrom{font-size:16px;color:var(--txt)}
+  .winFrom b{color:var(--brand-deep);font-size:18px}
+  .findhint{font-size:13px;color:var(--dim);margin:10px 0 0}
   .avatar{
     width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
     background:linear-gradient(135deg,#eaf7ff,#e6fbf4);border:1px solid var(--line);font-size:30px;
   }
-  .lockedsum{font-size:12.5px;color:var(--dim);margin-top:16px;text-align:center}
-  .giftname{
-    font-size:29px;line-height:1.28;font-weight:800;color:var(--brand-deep);margin:10px 0 6px;
-    word-break:break-word;animation:pop .55s cubic-bezier(.2,1.4,.4,1);
-  }
-  @keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
-  footer{text-align:center;color:#a9bcc6;font-size:11.5px;margin-top:24px;line-height:1.8}
-  .hide{display:none!important}
-  .shake{animation:shake .4s}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 
-  /* ---------- 自定义弹窗 ---------- */
-  .modal{
-    position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-    padding:24px;background:rgba(43,58,66,.32);backdrop-filter:blur(2px);
-  }
-  .modalbox{
-    width:100%;max-width:320px;background:#fff;border-radius:18px;padding:22px 20px 16px;
-    box-shadow:0 18px 44px rgba(43,58,66,.22);animation:mIn .2s ease-out;
-  }
+  /* 自定义弹窗 */
+  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(43,58,66,.32);backdrop-filter:blur(2px)}
+  .modalbox{width:100%;max-width:320px;background:#fff;border-radius:18px;padding:22px 20px 16px;box-shadow:0 18px 44px rgba(43,58,66,.22);animation:mIn .2s ease-out}
   @keyframes mIn{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
   .modaltext{margin:0 0 18px;font-size:15.5px;line-height:1.6;text-align:center;color:var(--txt);word-break:break-word}
   .modalbtns{display:flex;gap:10px}
   .modalbtns button{flex:1;padding:12px;font-size:15px;border-radius:12px}
+
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- ============ 首页：默认只有抽签按钮，不显示任何名单信息 ============ -->
+  <!-- ============ 首页 ============ -->
   <section id="home">
     <header>
       <h1>交换礼物<span class="g">抽签</span></h1>
@@ -156,7 +217,7 @@
     </div>
   </section>
 
-  <!-- ============ 口令门：先输入口令才能进后台 ============ -->
+  <!-- ============ 口令门 ============ -->
   <section id="gate" class="hide">
     <header>
       <h1>后台<span class="g">入口</span></h1>
@@ -170,7 +231,7 @@
     </div>
   </section>
 
-  <!-- ============ 后台：只维护人名-礼物名 ============ -->
+  <!-- ============ 后台 ============ -->
   <section id="admin" class="hide">
     <header>
       <h1>编辑<span class="g">信息</span></h1>
@@ -193,24 +254,55 @@
     <div class="center"><button class="link" id="adminBack">返回主页</button></div>
   </section>
 
-  <!-- ============ 抽签页：只显示名字按钮，不显示礼物信息 ============ -->
+  <!-- ============ 抽签页 ============ -->
   <section id="draw" class="hide">
     <header>
       <h1>交换礼物<span class="g">抽签</span></h1>
     </header>
 
     <div class="card">
-      <div id="namesWrap">
-        <div class="names" id="names"></div>
-        <div class="lockedsum" id="summary"></div>
+      <!-- 奖池与摇球 -->
+      <div id="jarWrap">
+        <div class="nowline center" id="nowLine"></div>
+
+        <div class="jardock">
+          <div class="jar" id="jar">
+            <div class="jar-neck"></div>
+            <div class="jar-body">
+              <div class="balls" id="balls"></div>
+            </div>
+            <div class="dropball hide" id="dropball">
+              <div class="half top"></div>
+              <div class="half bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="shakeBtn" class="primary big">摇 一 摇</button>
       </div>
 
+      <!-- 结果 -->
       <div id="resultWrap" class="hide center">
         <div class="avatar">✨</div>
-        <p style="margin:0;color:var(--dim);font-size:14px" id="resWho"></p>
+        <div class="winNo" id="winNo"></div>
         <div class="giftname" id="resGift">—</div>
-        <button id="backNames" class="primary big mt">了解</button>
+        <div class="winFrom" id="winFrom"></div>
+        <p class="findhint" id="findHint"></p>
+        <button id="nextBtn" class="primary big mt">了解</button>
       </div>
+
+      <!-- 全部抽完 -->
+      <div id="doneWrap" class="hide center">
+        <div class="avatar">🎉</div>
+        <p style="margin:0;color:var(--dim);font-size:15px">全部抽完</p>
+        <button id="doneHome" class="primary big mt">返回主页</button>
+      </div>
+    </div>
+
+    <!-- 抽签顺序 -->
+    <div class="card orderbox">
+      <div class="ordertitle">抽签顺序（1 → N）</div>
+      <div id="orderList"></div>
     </div>
 
     <div class="center"><button class="link" id="drawBack">返回主页</button></div>
@@ -218,7 +310,7 @@
 
 </div>
 
-<!-- 自定义确认弹窗：不用浏览器原生 confirm，避免对话框按钮被浏览器改写 -->
+<!-- 自定义确认弹窗 -->
 <div class="modal hide" id="modal">
   <div class="modalbox">
     <p class="modaltext" id="modalText"></p>
@@ -229,18 +321,29 @@
   </div>
 </div>
 
-<!-- 轻提示 -->
-
 <script>
 /* ============================================================
- * 一、引擎：保存即固定结果（错排，保证无人拿到自己的礼物）
+ * 数据
+ * ------------------------------------------------------------
+ * rows    : [{name, gift}]           主持人录入的名单，持久化
+ * session : {
+ *             order: [人名...],      序号 = 下标+1，摇一次定死
+ *             plan : {人名: 礼物名},  谁是别人的礼物（错排，绝不抽到自己）
+ *             cursor: 已抽到第几个,
+ *             results: [{no,name,gift,owner}]
+ *           }
+ * 刷新网页不会重来，避免现场把序号洗掉；要重来点后台「初始化」。
  * ============================================================ */
 const ADMIN_PASS = '134621';
-const K_POOL = 'gift_draw_pool_v3';
+const K = 'gift_draw_v4';
+const OLD_KEYS = ['gift_draw_v4', 'gift_draw_pool_v3', 'gift_draw_pool_v2', 'gift_draw_pool_v1', 'gift_draw_v1'];
 
-let pool = null;   // { rows:[{name,gift}] } —— 只存名单
-let plan = null;   // { 人名: 礼物名 } —— 本次打开页面后随机出来的结果，只放内存
-let revealed = {}; // 已揭晓的人，避免返回主页再进来时重复确认
+let rows = [];       // 名单
+let session = null;  // 本次抽签（序号顺序 + 配对 + 进度）
+
+const $ = s => document.querySelector(s);
+const show = (el, on) => el && el.classList.toggle('hide', !on);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function randInt(max) {
   if (max <= 0) return 0;
@@ -255,24 +358,52 @@ function shuffle(a) {
   return a;
 }
 
-/** 随机生成一套配对：{人名: 礼物名}，保证没人拿到自己那份（错排） */
-function buildPlan(rows) {
-  const n = rows.length;
+/* ---------- 配对：错排，保证没人拿到自己那份 ---------- */
+function buildPlan(list) {
+  const n = list.length;
   for (let t = 0; t < 5000; t++) {
     const p = shuffle(Array.from({ length: n }, (_, i) => i));
     if (p.every((v, i) => v !== i)) {
       const plan = {};
-      rows.forEach((r, i) => { plan[r.name] = rows[p[i]].gift; });
+      list.forEach((r, i) => { plan[r.name] = list[p[i]].gift; });
       return plan;
     }
   }
   const plan = {};
-  rows.forEach((r, i) => { plan[r.name] = rows[(i + 1) % n].gift; });
+  list.forEach((r, i) => { plan[r.name] = list[(i + 1) % n].gift; });
   return plan;
 }
 
-function validateRows(rows) {
-  const cleaned = rows.map(r => ({ name: (r.name || '').trim(), gift: (r.gift || '').trim() }));
+function ownerOf(gift) {
+  const r = rows.find(x => x.gift === gift);
+  return r ? r.name : '?';
+}
+
+/* ---------- 生成一次抽签：先摇序号，再定配对 ---------- */
+function createSession(list) {
+  return {
+    order: shuffle(list.map(r => r.name)),  // 序号 1..N
+    plan: buildPlan(list),
+    cursor: 0,
+    results: []
+  };
+}
+
+/* ---------- 存取 ---------- */
+function saveAll() {
+  try { localStorage.setItem(K, JSON.stringify({ rows, session })); } catch (e) {}
+}
+function loadAll() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(K)); } catch (e) { data = null; }
+  if (data && Array.isArray(data.rows)) rows = data.rows;
+  else rows = [];
+  session = data && data.session && Array.isArray(data.session.order) ? data.session : null;
+}
+
+/* ---------- 校验 ---------- */
+function validateRows(list) {
+  const cleaned = list.map(r => ({ name: (r.name || '').trim(), gift: (r.gift || '').trim() }));
   const filled = cleaned.filter(r => r.name || r.gift);
   if (filled.length < 2) throw new Error('至少需要 2 行');
   filled.forEach((r, i) => {
@@ -285,73 +416,10 @@ function validateRows(rows) {
   return filled;
 }
 
-/** 只保存名单，不生成结果 */
-function commit(rows) {
-  const clean = validateRows(rows);
-  pool = { rows: clean };
-  plan = null;        // 名单变了，旧的随机结果作废
-  revealed = {};      // 揭晓状态一并清空
-  try { localStorage.setItem(K_POOL, JSON.stringify(pool)); } catch (e) {}
-  return pool;
-}
-
-function loadPool() {
-  try { pool = JSON.parse(localStorage.getItem(K_POOL)); } catch (e) { pool = null; }
-  if (!pool || !Array.isArray(pool.rows)) pool = null;
-  return pool;
-}
-
-/**
- * 本次打开页面后第一次点「开始抽签」时随机一次，
- * 之后中途回主页再点，沿用同一套结果（防误触重随）。
- * 想真正重随，刷新网页即可。
- */
-function ensurePlan() {
-  if (plan) return plan;
-  if (!pool) throw new Error('还没有名单');
-  plan = buildPlan(pool.rows);
-  revealed = {};
-  return plan;
-}
-
-window.__engine = {
-  buildPlan, validateRows, commit, loadPool,
-  state: () => pool,
-  plan: () => plan,
-  drawOnce: () => ensurePlan(),
-  reset: () => { pool = null; plan = null; try { localStorage.removeItem(K_POOL); } catch (e) {} },
-};
-</script>
-
-<script>
 /* ============================================================
- * 二、界面与路由
- * 入口规则（安全关键）：
- *   打开页面 → 永远是首页，只显示「开始抽签」
- *   后台只能从「编辑信息」按钮 → 输对口令 → 才能看到
- *   不论有没有名单，都绝不自动进入后台
+ * 自定义弹窗
  * ============================================================ */
-const $ = s => document.querySelector(s);
-const show = (el, on) => el && el.classList.toggle('hide', !on);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-let draft = [];
-
-function setMsg(sel, msg, ok) {
-  const el = $(sel);
-  if (!el) return;
-  el.textContent = msg || '';
-  el.classList.toggle('hide', !msg);
-  el.classList.toggle('okmsg', !!ok);
-  el.classList.toggle('err', !ok);
-}
-
-/* ---------- 自定义弹窗（替代浏览器原生 confirm/alert） ----------
- * 原生 confirm 在弹窗次数多时会被浏览器改写按钮文字
- * （出现"退出网页"之类），所以这里全部自己画。
- */
 let modalResolve = null;
-
 function askConfirm(text, okText) {
   return new Promise(resolve => {
     modalResolve = resolve;
@@ -366,19 +434,18 @@ function closeModal(result) {
 }
 $('#modalOk').addEventListener('click', () => closeModal(true));
 $('#modalCancel').addEventListener('click', () => closeModal(false));
-$('#modal').addEventListener('click', e => {
-  if (e.target.id === 'modal') closeModal(false);   // 点遮罩空白处取消
-});
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(false); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#modal').classList.contains('hide')) closeModal(false);
 });
 
-/* ---------- 路由 ---------- */
+/* ============================================================
+ * 路由
+ * ============================================================ */
 function goHome(flash) {
   ['#gate', '#admin', '#draw'].forEach(s => show($(s), false));
   show($('#home'), true);
-  $('#homeHint').textContent = pool ? `共 ${pool.rows.length} 人` : '';
-  // 仅接受字符串提示；作为点击回调时传进来的是事件对象，必须忽略
+  $('#homeHint').textContent = rows.length ? `共 ${rows.length} 人` : '';
   const msg = typeof flash === 'string' ? flash : '';
   show($('#homeFlash'), !!msg);
   if (msg) {
@@ -402,7 +469,7 @@ function goGate() {
 function goAdmin() {
   ['#home', '#gate', '#draw'].forEach(s => show($(s), false));
   show($('#admin'), true);
-  draft = pool ? pool.rows.map(r => ({ ...r })) : [{ name: '', gift: '' }, { name: '', gift: '' }];
+  draft = rows.length ? rows.map(r => ({ ...r })) : [{ name: '', gift: '' }, { name: '', gift: '' }];
   renderTable();
   setMsg('#adminErr', '');
   window.scrollTo(0, 0);
@@ -410,26 +477,25 @@ function goAdmin() {
 function goDraw() {
   ['#home', '#gate', '#admin'].forEach(s => show($(s), false));
   show($('#draw'), true);
-  if (!pool) {
-    $('#names').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--dim)">未录入</p>';
-    $('#summary').textContent = '';
-  } else {
-    try {
-      ensurePlan();            // 本次打开后第一次进来才随机，之后沿用
-    } catch (e) {
-      $('#names').innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--dim)">${esc(e.message)}</p>`;
-      $('#summary').textContent = '';
-      window.scrollTo(0, 0);
-      return;
-    }
-    renderNames();
-    show($('#namesWrap'), true);
+  if (!rows.length) {
+    $('#orderList').innerHTML = '<div class="orow"><span class="oname">未录入</span></div>';
+    show($('#jarWrap'), false);
     show($('#resultWrap'), false);
+    show($('#doneWrap'), false);
+    window.scrollTo(0, 0);
+    return;
   }
+  if (!session) { session = createSession(rows); saveAll(); }
+  buildBalls();
+  renderOrder();
+  renderStage();
   window.scrollTo(0, 0);
 }
 
-/* ---------- 后台表格 ---------- */
+/* ============================================================
+ * 后台表格
+ * ============================================================ */
+let draft = [];
 function renderTable() {
   const box = $('#table');
   box.innerHTML = '';
@@ -453,60 +519,169 @@ function renderTable() {
     renderTable();
   }));
 }
-
-/* ---------- 抽签页 ---------- */
-function renderNames() {
-  const box = $('#names');
-  box.innerHTML = '';
-  pool.rows.forEach(r => {
-    const b = document.createElement('button');
-    b.className = 'nbtn';
-    b.dataset.name = r.name;
-    if (revealed[r.name]) {
-      b.classList.add('done');
-      b.innerHTML = `${esc(r.name)}<span class="mark">已揭晓</span>`;
-    } else {
-      b.innerHTML = `${esc(r.name)}<span class="mark">点我看结果</span>`;
-    }
-    b.addEventListener('click', () => reveal(r.name, b));
-    box.appendChild(b);
-  });
-  $('#summary').textContent = `共 ${pool.rows.length} 人`;
+function setMsg(sel, msg, ok) {
+  const el = $(sel);
+  if (!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('hide', !msg);
+  el.classList.toggle('okmsg', !!ok);
+  el.classList.toggle('err', !ok);
 }
 
-async function reveal(name, btn) {
-  const gift = plan && plan[name];
-  if (!gift) return;
-  if (!revealed[name]) {
-    const ok = await askConfirm(`确认你是「${name}」本人吗？`, '是我，看结果');
-    if (!ok) return;
-    revealed[name] = true;
-    btn.classList.add('done');
-    btn.innerHTML = `${esc(name)}<span class="mark">已揭晓</span>`;
+/* ============================================================
+ * 抽签页
+ * ============================================================ */
+let rolling = false;
+
+function buildBalls() {
+  const box = $('#balls');
+  if (box.childElementCount) return;          // 只建一次，摇动时复用
+  const colors = ['#8fd9ef', '#a8e6cf', '#ffd6a5', '#ffb3c6', '#c4b5f4', '#9fe0e8', '#ffc9de', '#bde0fe'];
+  const n = 14;
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('span');
+    b.className = 'ball';
+    b.style.background = colors[i % colors.length];
+    box.appendChild(b);
   }
-  $('#resWho').textContent = `${name}，你拿到的礼物是`;
+}
+
+function renderOrder() {
+  const box = $('#orderList');
+  box.innerHTML = '';
+  session.order.forEach((name, i) => {
+    const no = i + 1;
+    const done = i < session.cursor;
+    const cur = i === session.cursor;
+    const div = document.createElement('div');
+    div.className = 'orow' + (done ? ' done' : '') + (cur ? ' cur' : '');
+    div.innerHTML =
+      `<span class="ono">${no}</span>` +
+      `<span class="oname">${esc(name)}</span>` +
+      (done ? '<span class="omark">✓ 已抽</span>' : (cur ? '<span class="omark">当前</span>' : ''));
+    box.appendChild(div);
+  });
+}
+
+function renderStage() {
+  const all = session.cursor >= session.order.length;
+  show($('#doneWrap'), all);
+  show($('#jarWrap'), !all);
+  show($('#resultWrap'), false);
+
+  if (!all) {
+    const name = session.order[session.cursor];
+    $('#nowLine').innerHTML = `第 <b>${session.cursor + 1}</b> 号 &nbsp; <b>${esc(name)}</b>`;
+    resetJar();
+    $('#shakeBtn').disabled = false;
+    rolling = false;
+  }
+}
+
+function resetJar() {
+  const jar = $('#jar'), db = $('#dropball');
+  jar.classList.remove('shake');
+  db.classList.add('hide');
+  db.classList.remove('fall', 'open');
+}
+
+/* 落球的颜色：每次随机，且不与上一次重复 */
+const BALL_COLORS = ['#8fd9ef', '#a8e6cf', '#ffd6a5', '#ffb3c6', '#c4b5f4',
+                     '#9fe0e8', '#ffc9de', '#bde0fe', '#ffe08a', '#b8e6c9'];
+let lastBallColor = '';
+function pickBallColor() {
+  let c = lastBallColor;
+  while (c === lastBallColor) c = BALL_COLORS[randInt(BALL_COLORS.length)];
+  lastBallColor = c;
+  return c;
+}
+
+/* 摇一次：动画 → 落球 → 开球 → 显示结果 */
+function shakeOnce() {
+  if (rolling || !session) return;
+  if (session.cursor >= session.order.length) return;
+  rolling = true;
+  $('#shakeBtn').disabled = true;
+
+  const idx = session.cursor;
+  const person = session.order[idx];
+  const gift = session.plan[person];
+  const owner = ownerOf(gift);
+
+  $('#dropball').style.setProperty('--ball', pickBallColor());
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { showResult(idx, person, gift, owner); return; }
+
+  const jar = $('#jar'), db = $('#dropball');
+  resetJar();
+  jar.classList.add('shake');
+
+  setTimeout(() => {
+    jar.classList.remove('shake');
+    db.classList.remove('hide');
+    void db.offsetWidth;
+    db.classList.add('fall');
+
+    setTimeout(() => {
+      db.classList.add('open');
+      setTimeout(() => { showResult(idx, person, gift, owner); }, 430);
+    }, 700);
+  }, 1180);
+}
+
+function showResult(idx, person, gift, owner) {
+  session.cursor = idx + 1;
+  session.results.push({ no: idx + 1, name: person, gift, owner });
+  saveAll();
+
+  $('#winNo').innerHTML = `第 <b>${idx + 1}</b> 号 &nbsp; ${esc(person)}`;
   const g = $('#resGift');
   g.textContent = gift;
   g.style.animation = 'none';
   void g.offsetWidth;
   g.style.animation = '';
-  show($('#namesWrap'), false);
+  $('#winFrom').innerHTML = `from：<b>${esc(owner)}</b>`;
+  $('#findHint').textContent = `去找 ${owner} 拿这份礼物`;
+
+  show($('#jarWrap'), false);
   show($('#resultWrap'), true);
+  renderOrder();
+  rolling = false;
   window.scrollTo(0, 0);
 }
 
-/* ---------- 事件 ---------- */
+/* 「了解」：下一位，或收尾 */
+function nextOne() {
+  if (session.cursor >= session.order.length) {
+    show($('#resultWrap'), false);
+    show($('#jarWrap'), false);
+    show($('#doneWrap'), true);
+    renderOrder();
+    return;
+  }
+  show($('#resultWrap'), false);
+  show($('#jarWrap'), true);
+  show($('#doneWrap'), false);
+  const name = session.order[session.cursor];
+  $('#nowLine').innerHTML = `第 <b>${session.cursor + 1}</b> 号 &nbsp; <b>${esc(name)}</b>`;
+  resetJar();
+  $('#shakeBtn').disabled = false;
+  renderOrder();
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+ * 事件
+ * ============================================================ */
 $('#toDraw').addEventListener('click', goDraw);
 $('#toGate').addEventListener('click', goGate);
 $('#gateBack').addEventListener('click', goHome);
 $('#adminBack').addEventListener('click', goHome);
 $('#drawBack').addEventListener('click', goHome);
-$('#backNames').addEventListener('click', () => {
-  // 收起结果，回到名字列表，让下一个人继续点（不离开抽签页）
-  show($('#resultWrap'), false);
-  show($('#namesWrap'), true);
-  window.scrollTo(0, 0);
-});
+$('#shakeBtn').addEventListener('click', shakeOnce);
+$('#nextBtn').addEventListener('click', nextOne);
+$('#doneHome').addEventListener('click', goHome);
 
 $('#pwGo').addEventListener('click', () => {
   if ($('#pw').value.trim() === ADMIN_PASS) goAdmin();
@@ -523,37 +698,28 @@ $('#addRow').addEventListener('click', () => { draft.push({ name: '', gift: '' }
 $('#save').addEventListener('click', () => {
   setMsg('#adminErr', '');
   try {
-    commit(draft);
-    draft = pool.rows.map(r => ({ ...r }));
-    renderTable();
-    // 保存成功后回主页，并作废本次已随机的旧结果：
-    // 名单变了，下次点「开始抽签」应重新随一次。
-    plan = null; revealed = {};
-    goHome(`已保存 ${pool.rows.length} 人`);
+    rows = validateRows(draft);
+    session = null;                    // 名单变了，抽签记录作废，下次重新摇号
+    saveAll();
+    goHome(`已保存 ${rows.length} 人`);
   } catch (e) {
     setMsg('#adminErr', e.message);
   }
 });
 
-/* ---------- 初始化：清空本工具的本地数据，回到初始状态 ---------- */
 $('#init').addEventListener('click', async () => {
-  const ok = await askConfirm('确定初始化吗？名单和结果都会清空，无法恢复。', '确定初始化');
+  const ok = await askConfirm('确定初始化吗？名单和抽签记录都会清空，无法恢复。', '确定初始化');
   if (!ok) return;
-  try {
-    // 只删本工具的键，避免影响同一域名下的其他页面
-    ['gift_draw_pool_v3', 'gift_draw_pool_v2', 'gift_draw_pool_v1', 'gift_draw_v1']
-      .forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-  } catch (e) {}
-  pool = null;
-  plan = null;
-  revealed = {};
+  OLD_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  rows = [];
+  session = null;
   draft = [{ name: '', gift: '' }, { name: '', gift: '' }];
   renderTable();
   goHome();
 });
 
-/* ---------- 启动：永远先回首页 ---------- */
-loadPool();
+/* ---------- 启动 ---------- */
+loadAll();
 goHome();
 </script>
 </body>
