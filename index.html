@@ -202,7 +202,7 @@
         <div class="avatar">✨</div>
         <p style="margin:0;color:var(--dim);font-size:14px" id="resWho"></p>
         <div class="giftname" id="resGift">—</div>
-        <button id="backNames" class="primary big mt">返回主页</button>
+        <button id="backNames" class="primary big mt">了解</button>
       </div>
     </div>
 
@@ -495,7 +495,10 @@ $('#gateBack').addEventListener('click', goHome);
 $('#adminBack').addEventListener('click', goHome);
 $('#drawBack').addEventListener('click', goHome);
 $('#backNames').addEventListener('click', () => {
-  goHome();
+  // 收起结果，回到名字列表，让下一个人继续点（不离开抽签页）
+  show($('#resultWrap'), false);
+  show($('#namesWrap'), true);
+  window.scrollTo(0, 0);
 });
 
 $('#pwGo').addEventListener('click', () => {
