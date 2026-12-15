@@ -58,14 +58,13 @@
   button:active{transform:scale(.985)}
   button:disabled{opacity:.45;cursor:not-allowed}
   button.primary{
-    background:linear-gradient(135deg,var(--brand) 0%,var(--mint) 100%);
-    color:#124450;border:none;font-weight:700;box-shadow:0 6px 16px rgba(110,198,232,.32);
+    background:linear-gradient(135deg,#4ab3dd 0%,#62cdb2 100%);
+    color:#083b47;border:none;font-weight:700;box-shadow:0 6px 16px rgba(74,179,221,.38);
   }
   button.ghost{background:#f7fbfd;border-color:var(--line2);color:var(--dim)}
   button.danger{background:#fff;border-color:#f6d3d7;color:var(--bad);font-size:14px;padding:9px 12px}
   button.big{width:100%;padding:15px;font-size:17px}
   button.link{background:none;border:none;color:var(--brand-deep);font-size:13px;padding:4px;text-decoration:underline}
-  .hill{font-size:12.5px;color:var(--dim);margin:9px 0 0}
   .err{color:var(--bad);font-size:13.5px;margin:10px 0 0}
   .okmsg{color:var(--ok);font-size:13.5px;margin:10px 0 0}
   .center{text-align:center}
@@ -93,49 +92,89 @@
     background:#fff;border:1px solid var(--line2);color:var(--dim);font-size:17px;line-height:1;
   }
   .trow .del:hover{border-color:#f6d3d7;color:var(--bad)}
+  /* 新增行按钮：贴在顶部，滚动名单时也一直在，方便连续点 */
+  #addRow{position:sticky;top:8px;z-index:5;background:#f7fbfd}
 
-  /* ---------- 抽签顺序表 ---------- */
-  .nowline{font-size:14px;color:var(--dim);margin-bottom:6px}
-  .nowline b{color:var(--txt);font-size:17px}
-  .orderbox{margin-top:18px}
-  .ordertitle{font-size:12.5px;color:#a9bcc6;margin-bottom:8px}
-  .orow{
-    display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;
-    border:1px solid transparent;margin-bottom:4px;font-size:14.5px;color:var(--dim);
+  /* ---------- 两个池子 ---------- */
+  .pools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pool{
+    position:relative;border:1.5px solid var(--line2);border-radius:14px;
+    padding:10px 8px 10px;text-align:center;transition:opacity .2s;
   }
-  .orow .ono{
-    width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;
-    background:#eff7fb;color:var(--dim);font-size:13px;font-weight:700;
-  }
-  .orow .oname{flex:1;color:var(--txt)}
-  .orow .omark{font-size:12px;color:var(--ok)}
-  .orow.done{background:#f4fbf8;border-color:#dff3ea}
-  .orow.done .ono{background:#d8f2e6;color:#2f8f6d}
-  .orow.cur{background:#eef8ff;border-color:#cfe9fa}
-  .orow.cur .ono{background:var(--brand);color:#fff}
-  .orow.cur .omark{color:var(--brand-deep);font-weight:600}
+  .pool.person{border-color:#d04a45;background:linear-gradient(180deg,#ffe4e2,#fff4f3)}
+  .pool.gift{border-color:#2f9468;background:linear-gradient(180deg,#dff4e9,#f1fbf6)}
+  .pool.disabled{opacity:.62}
+  .ptitle{font-size:12.5px;font-weight:700;color:#4f6673;letter-spacing:1px;margin-bottom:4px}
+  .pool.person .ptitle{color:#ad3a35}
+  .pool.gift .ptitle{color:#1d7150}
+  .pstage{position:relative;height:152px;display:flex;justify-content:center;align-items:center}
 
-  /* ---------- 奖池罐子 ---------- */
-  .jardock{display:flex;justify-content:center;margin:10px 0 18px}
-  .jar{position:relative;width:178px;height:206px}
+  /* 左池：圣诞树，抽中时名字慢慢浮现在树上 */
+  .xmas{position:relative;width:104px;height:130px;margin-top:8px}
+  .xmas .star{
+    position:absolute;left:50%;top:0;margin-left:-10px;width:20px;height:20px;
+    background:linear-gradient(135deg,#ffe27a,#f0a91f);
+    clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    filter:drop-shadow(0 0 3px rgba(255,200,60,.65));
+    z-index:3;
+  }
+  .xmas .tier{position:absolute;left:50%;transform:translateX(-50%);
+    clip-path:polygon(50% 0,100% 100%,0 100%);}
+  .xmas .t1{width:58px;height:36px;top:16px;z-index:1;
+    background:linear-gradient(180deg,#3fb07c,#1f7f58)}
+  .xmas .t2{width:82px;height:42px;top:40px;z-index:1;
+    background:linear-gradient(180deg,#34a172,#1a7450)}
+  .xmas .t3{width:104px;height:48px;top:70px;z-index:1;
+    background:linear-gradient(180deg,#2f9669,#146a48)}
+  .xmas .trunk{position:absolute;left:50%;bottom:0;margin-left:-9px;width:18px;height:14px;
+    background:linear-gradient(180deg,#b07a45,#7d4e1c);border-radius:0 0 4px 4px;z-index:0}
+  .xmas .orn{position:absolute;width:9px;height:9px;border-radius:50%;z-index:2;
+    box-shadow:0 1px 2px rgba(0,0,0,.25);animation:twinkle 1.8s ease-in-out infinite}
+  .xmas .o1{left:42px;top:34px;background:#ffd166}
+  .xmas .o2{left:52px;top:52px;background:#ff8fa3;animation-delay:.3s}
+  .xmas .o3{left:36px;top:70px;background:#8fd3f4;animation-delay:.6s}
+  .xmas .o4{left:64px;top:78px;background:#ffd166;animation-delay:.9s}
+  .xmas .o5{left:28px;top:96px;background:#ff8fa3;animation-delay:.5s}
+  .xmas .o6{left:60px;top:96px;background:#c4b5f4;animation-delay:.15s}
+  @keyframes twinkle{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+  .xmas .xname{
+    position:absolute;left:50%;top:62%;transform:translate(-50%,-50%) scale(.95);
+    width:max-content;max-width:94px;padding:5px 8px;border-radius:10px;
+    background:rgba(255,255,255,.94);
+    color:#1c6e4b;font-size:16px;font-weight:800;line-height:1.2;text-align:center;
+    word-break:break-all;box-shadow:0 3px 8px rgba(15,70,45,.22);
+    opacity:0;transition:opacity 1.1s ease, transform 1.1s ease;z-index:5;
+  }
+  .xmas.show .xname{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .xmas.shake{animation:treeShake .4s ease-in-out 0s 2}
+  @keyframes treeShake{
+    0%,100%{transform:rotate(0) translateY(0)}
+    25%{transform:rotate(-4deg) translateY(-2px)}
+    60%{transform:rotate(3.5deg) translateY(-4px)}
+  }
+  @keyframes pop{from{transform:translateX(-50%) scale(.75);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+  @keyframes popPlain{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* 右池：玻璃罐 + 彩球 */
+  .jar{position:relative;width:128px;height:150px}
   .jar-neck{
     position:absolute;left:50%;top:0;transform:translateX(-50%);
-    width:96px;height:18px;border-radius:9px 9px 3px 3px;
-    background:linear-gradient(180deg,#eef9fe,#d3ecf7);border:2px solid #cfe8f3;border-bottom:none;
+    width:70px;height:14px;border-radius:8px 8px 2px 2px;
+    background:linear-gradient(180deg,#d7eefa,#a9d8ec);border:2px solid #7fc0da;border-bottom:none;
   }
   .jar-body{
-    position:absolute;left:0;right:0;top:14px;bottom:0;
-    background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(233,247,253,.92));
-    border:2px solid #cfe8f3;border-radius:20px 20px 32px 32px;
+    position:absolute;left:0;right:0;top:11px;bottom:0;
+    background:linear-gradient(180deg,rgba(247,253,255,.97),rgba(203,235,248,.95));
+    border:2px solid #7fc0da;border-radius:16px 16px 26px 26px;
     overflow:hidden;
-    box-shadow:inset 0 10px 24px rgba(150,200,220,.22), 0 10px 24px rgba(120,175,200,.14);
+    box-shadow:inset 0 8px 18px rgba(110,175,205,.26), 0 8px 18px rgba(90,155,185,.22);
   }
   .jar-body::after{
-    content:'';position:absolute;left:13px;top:16px;width:20px;height:118px;border-radius:12px;
+    content:'';position:absolute;left:10px;top:12px;width:14px;height:86px;border-radius:10px;
     background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:.9;pointer-events:none;
   }
-  .balls{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:7px;padding:14px 12px 16px}
-  .ball{width:24px;height:24px;border-radius:50%;box-shadow:inset -3px -3px 6px rgba(0,0,0,.07)}
+  .balls{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:5px;padding:10px 8px 12px}
+  .ball{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.10);box-shadow:inset -3px -3px 5px rgba(0,0,0,.12)}
 
   @keyframes jarShake{
     0%,100%{transform:rotate(0) translateY(0)}
@@ -143,42 +182,69 @@
     60%{transform:rotate(3.2deg) translateY(-5px)}
     85%{transform:rotate(-1.4deg) translateY(-1px)}
   }
-  .jar.shake{animation:jarShake .4s ease-in-out 0s 3}
-  @keyframes jiggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-  .jar.shake .ball{animation:jiggle .28s ease-in-out infinite}
+  .jar.shake{animation:jarShake .38s ease-in-out 0s 3}
+  @keyframes jiggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .jar.shake .ball{animation:jiggle .26s ease-in-out infinite}
   .jar.shake .ball:nth-child(2n){animation-delay:.05s}
-  .jar.shake .ball:nth-child(3n){animation-delay:.11s}
-  .jar.shake .ball:nth-child(5n){animation-delay:-.07s}
+  .jar.shake .ball:nth-child(3n){animation-delay:.1s}
+  .jar.shake .ball:nth-child(5n){animation-delay:-.06s}
 
-  /* 落球 */
   .dropball{
-    position:absolute;left:50%;top:8px;width:58px;height:58px;margin-left:-29px;
+    position:absolute;left:50%;top:6px;width:48px;height:48px;margin-left:-24px;
     z-index:5;pointer-events:none;
   }
   .dropball .half{
-    position:absolute;left:0;width:58px;height:29px;
+    position:absolute;left:0;width:48px;height:24px;
     background:radial-gradient(circle at 34% 24%,#ffffff,var(--ball,#8fd9ef) 68%);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
-    transition:transform .5s cubic-bezier(.34,1.4,.5,1), opacity .5s ease;
+    transition:transform .48s cubic-bezier(.34,1.4,.5,1), opacity .48s ease;
   }
-  .dropball .half.top{border-radius:29px 29px 3px 3px;top:0;box-shadow:inset 0 -3px 5px rgba(0,0,0,.07)}
-  .dropball .half.bottom{border-radius:3px 3px 29px 29px;top:29px}
-  .dropball.fall{animation:ballFall .68s cubic-bezier(.34,1.3,.52,1) forwards}
-  @keyframes ballFall{from{transform:translateY(0)}to{transform:translateY(122px)}}
-  .dropball.open .half.top{transform:translate(-12px,-48px) rotate(-18deg);opacity:0}
-  .dropball.open .half.bottom{transform:translate(12px,48px) rotate(18deg);opacity:0}
+  .dropball .half.top{border-radius:24px 24px 3px 3px;top:0;box-shadow:inset 0 -3px 4px rgba(0,0,0,.07)}
+  .dropball .half.bottom{border-radius:3px 3px 24px 24px;top:24px}
+  .dropball.fall{animation:ballFall .66s cubic-bezier(.34,1.3,.52,1) forwards}
+  @keyframes ballFall{from{transform:translateY(0)}to{transform:translateY(96px)}}
+  .dropball.open .half.top{transform:translate(-10px,-42px) rotate(-18deg);opacity:0}
+  .dropball.open .half.bottom{transform:translate(10px,42px) rotate(18deg);opacity:0}
 
-  /* 结果 */
-  .winNo{font-size:14px;color:var(--dim)}
-  .winNo b{color:var(--txt)}
-  .giftname{
-    font-size:29px;line-height:1.28;font-weight:800;color:var(--brand-deep);margin:10px 0 8px;
-    word-break:break-word;animation:pop .55s cubic-bezier(.2,1.4,.4,1);
+  .giftres{
+    position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+    width:96%;padding:8px 6px;border-radius:11px;background:#fff;
+    border:1.5px solid #7fc0da;box-shadow:0 8px 18px rgba(70,130,160,.22);
+    z-index:3;animation:pop .45s cubic-bezier(.2,1.4,.4,1);
   }
-  @keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
-  .winFrom{font-size:16px;color:var(--txt)}
-  .winFrom b{color:var(--brand-deep);font-size:18px}
-  .findhint{font-size:13px;color:var(--dim);margin:10px 0 0}
+  .giftres .gg{font-size:15px;font-weight:800;color:#1f86b3;word-break:break-word;line-height:1.3}
+  .giftres .gf{font-size:12px;color:#55707e;margin-top:2px}
+
+  .pbtns{display:flex;gap:6px;margin-top:8px}
+  .pbtns button{flex:1;padding:9px 2px;font-size:13.5px;border-radius:10px;font-weight:600}
+  .pbtns button.ghost{background:#e6f1f8;border-color:#a8c9db;color:#33505f}
+  .pool.person .pbtns button.ghost{background:#fdeceb;border-color:#dda29f;color:#8f332e}
+  .pool.gift .pbtns button.ghost{background:#e6f5ec;border-color:#9bd0b6;color:#1e6448}
+  .pool.person .pbtns button.primary{background:linear-gradient(135deg,#d04a45,#ef8a76);color:#fff;box-shadow:0 6px 14px rgba(208,74,69,.32)}
+  .pool.gift .pbtns button.primary{background:linear-gradient(135deg,#2f9468,#6cc99a);color:#fff;box-shadow:0 6px 14px rgba(47,148,104,.32)}
+  #poolsCard{border-color:#c3dcea}
+  #draw .link{color:#1f86b3;font-weight:600}
+
+  /* ---------- 结果列表 ---------- */
+  .orderbox{margin-top:0;border-color:#c3dcea}
+  .ordertitle{font-size:12.5px;color:#5b7280;font-weight:600;margin-bottom:8px}
+  .orow{
+    display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;
+    border:1px solid #dbe7ef;background:#f8fbfd;margin-bottom:4px;font-size:14.5px;color:#5f7887;
+  }
+  .orow .ono{
+    width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;
+    background:#dbeaf5;color:#3d5c6b;font-size:13px;font-weight:700;
+  }
+  .orow .oname{flex:1;color:var(--txt);word-break:break-word}
+  .orow .omark{font-size:11.5px;color:#2f8f6d;text-align:right;max-width:54%;word-break:break-word}
+  .orow.done{background:#e6f7ef;border-color:#b9e3d1}
+  .orow.done .ono{background:#c4ebd9;color:#1e7a58}
+  .orow.done .omark{color:#1e7a58}
+  .orow.cur{background:#e0f2fd;border-color:#a4d3ec}
+  .orow.cur .ono{background:#3fa9d4;color:#fff}
+  .orow.cur .omark{color:#1f86b3;font-weight:600}
+
   .avatar{
     width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
     background:linear-gradient(135deg,#eaf7ff,#e6fbf4);border:1px solid var(--line);font-size:30px;
@@ -238,9 +304,9 @@
     </header>
 
     <div class="card">
+      <button id="addRow" class="ghost" style="width:100%;margin-bottom:10px">＋ 新增一行</button>
       <div class="thead"><span>人名</span><span>礼物名</span><span></span></div>
       <div id="table"></div>
-      <button id="addRow" class="ghost mt" style="width:100%">＋ 新增一行</button>
       <p class="err hide" id="adminErr"></p>
     </div>
 
@@ -260,52 +326,70 @@
       <h1>交换礼物<span class="g">抽签</span></h1>
     </header>
 
-    <div class="card">
-      <!-- 奖池与摇球 -->
-      <div id="jarWrap">
-        <div class="nowline center" id="nowLine"></div>
-
-        <div class="jardock">
-          <div class="jar" id="jar">
-            <div class="jar-neck"></div>
-            <div class="jar-body">
-              <div class="balls" id="balls"></div>
+    <div class="card" id="poolsCard">
+      <div class="pools">
+        <!-- 左池：抽下一位 -->
+        <div class="pool person" id="poolPerson">
+          <div class="ptitle">抽下一位</div>
+          <div class="pstage">
+            <div class="xmas" id="xmas">
+              <div class="star"></div>
+              <div class="tier t1"></div>
+              <div class="tier t2"></div>
+              <div class="tier t3"></div>
+              <div class="orn o1"></div>
+              <div class="orn o2"></div>
+              <div class="orn o3"></div>
+              <div class="orn o4"></div>
+              <div class="orn o5"></div>
+              <div class="orn o6"></div>
+              <div class="trunk"></div>
+              <div class="xname" id="personName"></div>
             </div>
-            <div class="dropball hide" id="dropball">
-              <div class="half top"></div>
-              <div class="half bottom"></div>
-            </div>
+          </div>
+          <div class="pbtns">
+            <button id="rePerson" class="ghost">抽取</button>
+            <button id="okPerson" class="primary">确认</button>
           </div>
         </div>
 
-        <button id="shakeBtn" class="primary big">摇 一 摇</button>
-      </div>
-
-      <!-- 结果 -->
-      <div id="resultWrap" class="hide center">
-        <div class="avatar">✨</div>
-        <div class="winNo" id="winNo"></div>
-        <div class="giftname" id="resGift">—</div>
-        <div class="winFrom" id="winFrom"></div>
-        <p class="findhint" id="findHint"></p>
-        <button id="nextBtn" class="primary big mt">了解</button>
-      </div>
-
-      <!-- 全部抽完 -->
-      <div id="doneWrap" class="hide center">
-        <div class="avatar">🎉</div>
-        <p style="margin:0;color:var(--dim);font-size:15px">全部抽完</p>
-        <button id="doneHome" class="primary big mt">返回主页</button>
+        <!-- 右池：抽礼物 -->
+        <div class="pool gift" id="poolGift">
+          <div class="ptitle">抽礼物</div>
+          <div class="pstage">
+            <div class="jar" id="jar">
+              <div class="jar-neck"></div>
+              <div class="jar-body"><div class="balls" id="balls"></div></div>
+              <div class="dropball hide" id="dropball">
+                <div class="half top"></div>
+                <div class="half bottom"></div>
+              </div>
+            </div>
+            <div class="giftres hide" id="giftRes"></div>
+          </div>
+          <div class="pbtns">
+            <button id="reGift" class="ghost">抽取</button>
+            <button id="okGift" class="primary">确认</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 抽签顺序 -->
+    <div class="card center hide" id="allDone">
+      <div class="avatar">🎉</div>
+      <p style="margin:0;color:var(--dim);font-size:15px">全部抽完</p>
+      <button id="doneHome" class="primary big mt">返回主页</button>
+    </div>
+
     <div class="card orderbox">
-      <div class="ordertitle">抽签顺序（1 → N）</div>
+      <div class="ordertitle">抽签结果</div>
       <div id="orderList"></div>
     </div>
 
-    <div class="center"><button class="link" id="drawBack">返回主页</button></div>
+    <div class="center" style="display:flex;gap:20px;justify-content:center;align-items:center">
+      <button class="link" id="restart">重新开始</button>
+      <button class="link" id="drawBack">返回主页</button>
+    </div>
   </section>
 
 </div>
@@ -325,21 +409,22 @@
 /* ============================================================
  * 数据
  * ------------------------------------------------------------
- * rows    : [{name, gift}]           主持人录入的名单，持久化
- * session : {
- *             order: [人名...],      序号 = 下标+1，摇一次定死
- *             plan : {人名: 礼物名},  谁是别人的礼物（错排，绝不抽到自己）
- *             cursor: 已抽到第几个,
- *             results: [{no,name,gift,owner}]
- *           }
- * 刷新网页不会重来，避免现场把序号洗掉；要重来点后台「初始化」。
+ * rows  : [{name, gift}]                主持人录入，持久化
+ * state : {
+ *           entries: [{name, gift, owner}],  按确认顺序的记录
+ *                  gift 为 null 表示：人已确认，正在等他抽礼物
+ *         }
+ * 未确认的候选（下一位 / 礼物）只放在内存里：
+ *   - 刷新网页 = 重新随（要求：下一位在抽到礼物前刷新会变）
+ *   - 已确认的人 / 礼物立即持久化，刷新不丢
+ *   - 已抽走的人和礼物不再进入池子
  * ============================================================ */
 const ADMIN_PASS = '134621';
-const K = 'gift_draw_v4';
-const OLD_KEYS = ['gift_draw_v4', 'gift_draw_pool_v3', 'gift_draw_pool_v2', 'gift_draw_pool_v1', 'gift_draw_v1'];
+const K = 'gift_draw_v6';
+const OLD_KEYS = ['gift_draw_v6', 'gift_draw_v5', 'gift_draw_v4', 'gift_draw_pool_v3', 'gift_draw_pool_v2', 'gift_draw_pool_v1', 'gift_draw_v1'];
 
-let rows = [];       // 名单
-let session = null;  // 本次抽签（序号顺序 + 配对 + 进度）
+let rows = [];
+let state = { entries: [] };
 
 const $ = s => document.querySelector(s);
 const show = (el, on) => el && el.classList.toggle('hide', !on);
@@ -358,47 +443,95 @@ function shuffle(a) {
   return a;
 }
 
-/* ---------- 配对：错排，保证没人拿到自己那份 ---------- */
-function buildPlan(list) {
-  const n = list.length;
-  for (let t = 0; t < 5000; t++) {
-    const p = shuffle(Array.from({ length: n }, (_, i) => i));
-    if (p.every((v, i) => v !== i)) {
-      const plan = {};
-      list.forEach((r, i) => { plan[r.name] = list[p[i]].gift; });
-      return plan;
-    }
-  }
-  const plan = {};
-  list.forEach((r, i) => { plan[r.name] = list[(i + 1) % n].gift; });
-  return plan;
-}
-
+/* ---------- 名单工具 ---------- */
+function ownGiftMap() { const m = {}; rows.forEach(r => { m[r.name] = r.gift; }); return m; }
 function ownerOf(gift) {
   const r = rows.find(x => x.gift === gift);
   return r ? r.name : '?';
 }
+/** 已确认、但还没抽到礼物的人（正在抽礼物的这一位）；没有则返回 null */
+function currentPerson() {
+  const last = state.entries[state.entries.length - 1];
+  return last && last.gift == null ? last.name : null;
+}
+function remainingPeople() {
+  const used = new Set(state.entries.map(p => p.name));
+  return rows.map(r => r.name).filter(n => !used.has(n));
+}
+function remainingGifts() {
+  const used = new Set(state.entries.filter(p => p.gift != null).map(p => p.gift));
+  return rows.map(r => r.gift).filter(g => !used.has(g));
+}
+/** 所有人都已确认并抽到礼物 */
+function allDrawn() {
+  return remainingPeople().length === 0 && !currentPerson();
+}
 
-/* ---------- 生成一次抽签：先摇序号，再定配对 ---------- */
-function createSession(list) {
-  return {
-    order: shuffle(list.map(r => r.name)),  // 序号 1..N
-    plan: buildPlan(list),
-    cursor: 0,
-    results: []
-  };
+/* ---------- 可行方案：把剩下的人和礼物一一配对，谁都不能拿自己的 ----------
+ * 每次抽取都从「剩下的全部可行方案」里等概率挑一套，再取当前这人的那份。
+ * 这样：
+ *   - 每一步都真随机，当前人的礼物可能变
+ *   - 剩下的方案必然仍可完成，不会出现最后只剩自己那份的死局
+ *   - 若某个候选被排除（保底机制），则在剩下的方案里等概率挑
+ */
+function feasibleAssignment(people, gifts, forbid) {
+  const own = ownGiftMap();
+  const n = people.length;
+  if (!n) return {};
+  const matchTo = new Array(n).fill(-1);
+  const order = shuffle([...Array(n).keys()]);
+  function dfs(i, seen) {
+    for (let j = 0; j < n; j++) {
+      if (seen[j]) continue;
+      const g = gifts[j];
+      if (g === own[people[i]]) continue;
+      if (forbid && forbid.person === people[i] && forbid.gift === g) continue;
+      seen[j] = true;
+      if (matchTo[j] === -1 || dfs(matchTo[j], seen)) { matchTo[j] = i; return true; }
+    }
+    return false;
+  }
+  for (const i of order) {
+    if (!dfs(i, new Array(n).fill(false))) return null;
+  }
+  const assign = {};
+  for (let j = 0; j < n; j++) assign[people[matchTo[j]]] = gifts[j];
+  return assign;
+}
+
+function sampleAssignment(people, gifts, forbid) {
+  const own = ownGiftMap();
+  const n = people.length;
+  for (let t = 0; t < 5000; t++) {
+    const perm = shuffle(gifts.slice());
+    let ok = true;
+    for (let i = 0; i < n; i++) {
+      const g = perm[i];
+      if (g === own[people[i]]) { ok = false; break; }
+      if (forbid && forbid.person === people[i] && forbid.gift === g) { ok = false; break; }
+    }
+    if (ok) {
+      const a = {};
+      people.forEach((p, i) => { a[p] = perm[i]; });
+      return a;
+    }
+  }
+  return feasibleAssignment(people, gifts, forbid);
 }
 
 /* ---------- 存取 ---------- */
 function saveAll() {
-  try { localStorage.setItem(K, JSON.stringify({ rows, session })); } catch (e) {}
+  try { localStorage.setItem(K, JSON.stringify({ rows, state })); } catch (e) {}
 }
 function loadAll() {
   let data = null;
   try { data = JSON.parse(localStorage.getItem(K)); } catch (e) { data = null; }
-  if (data && Array.isArray(data.rows)) rows = data.rows;
-  else rows = [];
-  session = data && data.session && Array.isArray(data.session.order) ? data.session : null;
+  rows = data && Array.isArray(data.rows) ? data.rows : [];
+  if (data && data.state && Array.isArray(data.state.entries)) {
+    state = { entries: data.state.entries };
+  } else {
+    state = { entries: [] };
+  }
 }
 
 /* ---------- 校验 ---------- */
@@ -413,6 +546,9 @@ function validateRows(list) {
   const names = filled.map(r => r.name);
   const dup = names.find((n, i) => names.indexOf(n) !== i);
   if (dup) throw new Error(`人名重复：${dup}`);
+  const gifts = filled.map(r => r.gift);
+  const dupG = gifts.find((g, i) => gifts.indexOf(g) !== i);
+  if (dupG) throw new Error(`礼物名重复：${dupG}`);
   return filled;
 }
 
@@ -478,17 +614,16 @@ function goDraw() {
   ['#home', '#gate', '#admin'].forEach(s => show($(s), false));
   show($('#draw'), true);
   if (!rows.length) {
-    $('#orderList').innerHTML = '<div class="orow"><span class="oname">未录入</span></div>';
-    show($('#jarWrap'), false);
-    show($('#resultWrap'), false);
-    show($('#doneWrap'), false);
+    show($('#poolsCard'), false);
+    show($('#allDone'), false);
+    $('#orderList').innerHTML = '<div class="orow"><span class="oname" style="color:var(--dim)">未录入</span></div>';
     window.scrollTo(0, 0);
     return;
   }
-  if (!session) { session = createSession(rows); saveAll(); }
   buildBalls();
-  renderOrder();
-  renderStage();
+  if (allDrawn()) { showDone(); return; }
+  if (currentPerson()) startGiftPhase();
+  else startPersonPhase();
   window.scrollTo(0, 0);
 }
 
@@ -531,13 +666,26 @@ function setMsg(sel, msg, ok) {
 /* ============================================================
  * 抽签页
  * ============================================================ */
-let rolling = false;
+let candPerson = null;                 // 左池候选
+let candGift = null;                   // 右池候选
+let giftStreak = { count: 0 };         // 当前候选礼物连续出现的次数（保底用）
+let personBusy = false, giftBusy = false;
+
+const BALL_COLORS = ['#4ab3dd', '#52c39d', '#eda653', '#e87d9b', '#9b84db',
+                     '#45bcc8', '#e87fa8', '#6aa9e8', '#d9ad3f', '#74c9a6'];
+let lastBallColor = '';
+function pickBallColor() {
+  let c = lastBallColor;
+  while (c === lastBallColor) c = BALL_COLORS[randInt(BALL_COLORS.length)];
+  lastBallColor = c;
+  return c;
+}
 
 function buildBalls() {
   const box = $('#balls');
-  if (box.childElementCount) return;          // 只建一次，摇动时复用
-  const colors = ['#8fd9ef', '#a8e6cf', '#ffd6a5', '#ffb3c6', '#c4b5f4', '#9fe0e8', '#ffc9de', '#bde0fe'];
-  const n = 14;
+  if (box.childElementCount) return;
+  const colors = ['#4ab3dd', '#52c39d', '#eda653', '#e87d9b', '#9b84db', '#45bcc8', '#e87fa8', '#6aa9e8'];
+  const n = 12;
   for (let i = 0; i < n; i++) {
     const b = document.createElement('span');
     b.className = 'ball';
@@ -546,36 +694,10 @@ function buildBalls() {
   }
 }
 
-function renderOrder() {
-  const box = $('#orderList');
-  box.innerHTML = '';
-  session.order.forEach((name, i) => {
-    const no = i + 1;
-    const done = i < session.cursor;
-    const cur = i === session.cursor;
-    const div = document.createElement('div');
-    div.className = 'orow' + (done ? ' done' : '') + (cur ? ' cur' : '');
-    div.innerHTML =
-      `<span class="ono">${no}</span>` +
-      `<span class="oname">${esc(name)}</span>` +
-      (done ? '<span class="omark">✓ 已抽</span>' : (cur ? '<span class="omark">当前</span>' : ''));
-    box.appendChild(div);
-  });
-}
-
-function renderStage() {
-  const all = session.cursor >= session.order.length;
-  show($('#doneWrap'), all);
-  show($('#jarWrap'), !all);
-  show($('#resultWrap'), false);
-
-  if (!all) {
-    const name = session.order[session.cursor];
-    $('#nowLine').innerHTML = `第 <b>${session.cursor + 1}</b> 号 &nbsp; <b>${esc(name)}</b>`;
-    resetJar();
-    $('#shakeBtn').disabled = false;
-    rolling = false;
-  }
+function pop(el) {
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = '';
 }
 
 function resetJar() {
@@ -585,89 +707,172 @@ function resetJar() {
   db.classList.remove('fall', 'open');
 }
 
-/* 落球的颜色：每次随机，且不与上一次重复 */
-const BALL_COLORS = ['#8fd9ef', '#a8e6cf', '#ffd6a5', '#ffb3c6', '#c4b5f4',
-                     '#9fe0e8', '#ffc9de', '#bde0fe', '#ffe08a', '#b8e6c9'];
-let lastBallColor = '';
-function pickBallColor() {
-  let c = lastBallColor;
-  while (c === lastBallColor) c = BALL_COLORS[randInt(BALL_COLORS.length)];
-  lastBallColor = c;
-  return c;
+function syncButtons() {
+  const inGift = !!currentPerson();
+  const done = allDrawn();
+  $('#rePerson').textContent = candPerson ? '刷新' : '抽取';
+  $('#reGift').textContent = candGift ? '刷新' : '抽取';
+  $('#rePerson').disabled = done || personBusy || inGift;
+  $('#okPerson').disabled = done || personBusy || inGift || !candPerson;
+  $('#reGift').disabled = done || giftBusy || !inGift;
+  $('#okGift').disabled = done || giftBusy || !inGift || !candGift;
+  $('#poolPerson').classList.toggle('disabled', inGift || done);
+  $('#poolGift').classList.toggle('disabled', !inGift || done);
 }
 
-/* 摇一次：动画 → 落球 → 开球 → 显示结果 */
-function shakeOnce() {
-  if (rolling || !session) return;
-  if (session.cursor >= session.order.length) return;
-  rolling = true;
-  $('#shakeBtn').disabled = true;
+/* 左池：抽一个人（剩下的里面等概率随机） */
+function rollPerson(animate) {
+  if (personBusy) return;
+  const P = remainingPeople();
+  if (!P.length) return;
+  const pick = P[randInt(P.length)];
+  candPerson = pick;
+  const tree = $('#xmas'), label = $('#personName');
+  if (!animate) {
+    label.textContent = pick;
+    tree.classList.add('show');
+    syncButtons();
+    return;
+  }
+  personBusy = true;
+  syncButtons();
+  tree.classList.remove('show');
+  tree.classList.add('shake');
+  setTimeout(() => {
+    tree.classList.remove('shake');
+    label.textContent = pick;
+    tree.classList.add('show');
+    setTimeout(() => { personBusy = false; syncButtons(); }, 600);
+  }, 420);
+}
 
-  const idx = session.cursor;
-  const person = session.order[idx];
-  const gift = session.plan[person];
+/* 右池：为当前这人和剩下的人，重新随一套可行方案，取当前这人的那份 */
+function rollGift(animate) {
+  if (giftBusy) return;
+  const person = currentPerson();
+  if (!person) return;
+  // 「当前人 + 还没抽到的人」一起参与分配方案
+  const P = [person].concat(remainingPeople());
+  const G = remainingGifts();
+  if (!P.length || !G.length) return;
+
+  // 保底：同一份礼物连续出现 2 次后，下一次强制换一份（若存在可行方案）
+  let assign = null;
+  if (giftStreak.count >= 2 && candGift) {
+    assign = sampleAssignment(P, G, { person, gift: candGift });
+    if (assign && assign[person] === candGift) assign = null;
+  }
+  if (!assign) assign = sampleAssignment(P, G, null);
+  if (!assign) { syncButtons(); return; }
+
+  const gift = assign[person];
+  if (gift === candGift) giftStreak.count++;
+  else giftStreak.count = 1;
+  candGift = gift;
+
   const owner = ownerOf(gift);
+  $('#giftRes').innerHTML = `<div class="gg">${esc(gift)}</div><div class="gf">from：${esc(owner)}</div>`;
 
-  $('#dropball').style.setProperty('--ball', pickBallColor());
+  if (!animate) {
+    show($('#giftRes'), true);
+    pop($('#giftRes'));
+    syncButtons();
+    return;
+  }
+
+  giftBusy = true;
+  syncButtons();
+  show($('#giftRes'), false);
+  const jar = $('#jar'), db = $('#dropball');
+  db.style.setProperty('--ball', pickBallColor());
+  resetJar();
 
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { showResult(idx, person, gift, owner); return; }
-
-  const jar = $('#jar'), db = $('#dropball');
-  resetJar();
+  if (reduce) {
+    show($('#giftRes'), true); pop($('#giftRes'));
+    giftBusy = false; syncButtons(); return;
+  }
   jar.classList.add('shake');
-
   setTimeout(() => {
     jar.classList.remove('shake');
     db.classList.remove('hide');
     void db.offsetWidth;
     db.classList.add('fall');
-
     setTimeout(() => {
       db.classList.add('open');
-      setTimeout(() => { showResult(idx, person, gift, owner); }, 430);
-    }, 700);
-  }, 1180);
+      setTimeout(() => {
+        show($('#giftRes'), true);
+        pop($('#giftRes'));
+        giftBusy = false;
+        syncButtons();
+      }, 420);
+    }, 680);
+  }, 900);
 }
 
-function showResult(idx, person, gift, owner) {
-  session.cursor = idx + 1;
-  session.results.push({ no: idx + 1, name: person, gift, owner });
-  saveAll();
+function renderOrder() {
+  const box = $('#orderList');
+  box.innerHTML = '';
+  if (!state.entries.length) {
+    box.innerHTML = '<div class="orow"><span class="oname" style="color:var(--dim)">还没开始</span></div>';
+    return;
+  }
+  state.entries.forEach((p, i) => {
+    const div = document.createElement('div');
+    if (p.gift != null) {
+      div.className = 'orow done';
+      div.innerHTML =
+        `<span class="ono">${i + 1}</span>` +
+        `<span class="oname">${esc(p.name)}</span>` +
+        `<span class="omark">${esc(p.gift)} · from ${esc(p.owner)}</span>`;
+    } else {
+      div.className = 'orow cur';
+      div.innerHTML =
+        `<span class="ono">${i + 1}</span>` +
+        `<span class="oname">${esc(p.name)}</span>` +
+        `<span class="omark">待抽礼物…</span>`;
+    }
+    box.appendChild(div);
+  });
+}
 
-  $('#winNo').innerHTML = `第 <b>${idx + 1}</b> 号 &nbsp; ${esc(person)}`;
-  const g = $('#resGift');
-  g.textContent = gift;
-  g.style.animation = 'none';
-  void g.offsetWidth;
-  g.style.animation = '';
-  $('#winFrom').innerHTML = `from：<b>${esc(owner)}</b>`;
-  $('#findHint').textContent = `去找 ${owner} 拿这份礼物`;
-
-  show($('#jarWrap'), false);
-  show($('#resultWrap'), true);
+function showDone() {
+  show($('#poolsCard'), false);
+  show($('#allDone'), true);
   renderOrder();
-  rolling = false;
+}
+
+/* 进入「抽下一位」阶段：树上的名字隐藏，等待点「抽取」 */
+function startPersonPhase() {
+  show($('#poolsCard'), true);
+  show($('#allDone'), false);
+  show($('#giftRes'), false);
+  resetJar();
+  $('#giftRes').innerHTML = '';
+  $('#xmas').classList.remove('show');
+  $('#personName').textContent = '';
+  candPerson = null;
+  candGift = null;
+  giftStreak = { count: 0 };
+  renderOrder();
+  syncButtons();
   window.scrollTo(0, 0);
 }
 
-/* 「了解」：下一位，或收尾 */
-function nextOne() {
-  if (session.cursor >= session.order.length) {
-    show($('#resultWrap'), false);
-    show($('#jarWrap'), false);
-    show($('#doneWrap'), true);
-    renderOrder();
-    return;
-  }
-  show($('#resultWrap'), false);
-  show($('#jarWrap'), true);
-  show($('#doneWrap'), false);
-  const name = session.order[session.cursor];
-  $('#nowLine').innerHTML = `第 <b>${session.cursor + 1}</b> 号 &nbsp; <b>${esc(name)}</b>`;
+/* 进入「抽礼物」阶段（人已确认，名字浮现在圣诞树上） */
+function startGiftPhase() {
+  show($('#poolsCard'), true);
+  show($('#allDone'), false);
+  show($('#giftRes'), false);
+  $('#giftRes').innerHTML = '';
   resetJar();
-  $('#shakeBtn').disabled = false;
+  candGift = null;
+  giftStreak = { count: 0 };
+  candPerson = currentPerson();
+  $('#personName').textContent = candPerson || '';
+  $('#xmas').classList.add('show');
   renderOrder();
+  syncButtons();
   window.scrollTo(0, 0);
 }
 
@@ -679,9 +884,52 @@ $('#toGate').addEventListener('click', goGate);
 $('#gateBack').addEventListener('click', goHome);
 $('#adminBack').addEventListener('click', goHome);
 $('#drawBack').addEventListener('click', goHome);
-$('#shakeBtn').addEventListener('click', shakeOnce);
-$('#nextBtn').addEventListener('click', nextOne);
 $('#doneHome').addEventListener('click', goHome);
+
+$('#rePerson').addEventListener('click', () => {
+  if (currentPerson() || personBusy) return;
+  rollPerson(true);
+});
+$('#okPerson').addEventListener('click', () => {
+  if (personBusy || giftBusy || currentPerson() || !candPerson) return;
+  // 确认人后立刻写入目录（下方结果列表）
+  state.entries.push({ name: candPerson, gift: null, owner: null });
+  saveAll();
+  candGift = null;
+  giftStreak = { count: 0 };
+  show($('#giftRes'), false);
+  startGiftPhase();
+});
+$('#reGift').addEventListener('click', () => {
+  if (!currentPerson() || giftBusy) return;
+  rollGift(true);
+});
+$('#okGift').addEventListener('click', () => {
+  if (giftBusy || personBusy || !currentPerson() || !candGift) return;
+  const last = state.entries[state.entries.length - 1];
+  last.gift = candGift;
+  last.owner = ownerOf(candGift);
+  candPerson = null;
+  candGift = null;
+  giftStreak = { count: 0 };
+  saveAll();
+  show($('#giftRes'), false);
+  renderOrder();
+  if (allDrawn()) { showDone(); return; }
+  startPersonPhase();
+});
+
+/* 重新开始：清空抽签记录（保留名单），用于演示后正式抽 */
+$('#restart').addEventListener('click', async () => {
+  const ok = await askConfirm('确定重新开始吗？当前抽签记录会清空（名单保留）。', '重新开始');
+  if (!ok) return;
+  state = { entries: [] };
+  candPerson = null;
+  candGift = null;
+  giftStreak = { count: 0 };
+  saveAll();
+  goDraw();
+});
 
 $('#pwGo').addEventListener('click', () => {
   if ($('#pw').value.trim() === ADMIN_PASS) goAdmin();
@@ -699,7 +947,8 @@ $('#save').addEventListener('click', () => {
   setMsg('#adminErr', '');
   try {
     rows = validateRows(draft);
-    session = null;                    // 名单变了，抽签记录作废，下次重新摇号
+    state = { entries: [] };
+    candPerson = null; candGift = null; giftStreak = { count: 0 };
     saveAll();
     goHome(`已保存 ${rows.length} 人`);
   } catch (e) {
@@ -712,7 +961,7 @@ $('#init').addEventListener('click', async () => {
   if (!ok) return;
   OLD_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   rows = [];
-  session = null;
+  state = { entries: [] };
   draft = [{ name: '', gift: '' }, { name: '', gift: '' }];
   renderTable();
   goHome();
