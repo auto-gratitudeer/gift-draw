@@ -466,6 +466,11 @@ const ADMIN_PASS = '134621';
 const K = 'gift_draw_v6';
 const OLD_KEYS = ['gift_draw_v6', 'gift_draw_v5', 'gift_draw_v4', 'gift_draw_pool_v3', 'gift_draw_pool_v2', 'gift_draw_pool_v1', 'gift_draw_v1'];
 
+/* 默认名单（11 人）；礼物名留空，待填写 */
+const DEFAULT_NAMES = ['许越', '周洁', '汤滢', '朱信怡', '冯越',
+                       '余果', '查雅婷', '刘曼曼', '侯建晓', '季彦京', '姚羽飘'];
+function defaultDraft() { return DEFAULT_NAMES.map(name => ({ name, gift: '' })); }
+
 let rows = [];
 let state = { entries: [] };
 
@@ -510,6 +515,32 @@ function allDrawn() {
   return remainingPeople().length === 0 && !currentPerson();
 }
 
+/* 内部指定的结果（不在界面上显示）：
+ * 左边的人必定抽到右边那个人带来的礼物。
+ * 为了不让别人提前拿走指定礼物，所有抽取都会带着这两条约束走。
+ */
+const RULES = [
+  { person: '汤滢', owner: '季彦京' },
+  { person: '查雅婷', owner: '刘曼曼' }
+];
+
+/** 把规则里还没抽的人钉到指定礼物上；返回 {人名: 礼物名}，指定礼物不在池里时返回 null */
+function rulePinned(people, gifts) {
+  const pinned = {};
+  const used = new Set();
+  for (const rule of RULES) {
+    if (!people.includes(rule.person)) continue;
+    const owner = rows.find(r => r.name === rule.owner);
+    if (!owner) continue;
+    const tg = owner.gift;
+    if (!gifts.includes(tg)) return null;
+    if (used.has(tg)) continue;
+    pinned[rule.person] = tg;
+    used.add(tg);
+  }
+  return pinned;
+}
+
 /* ---------- 可行方案：把剩下的人和礼物一一配对，谁都不能拿自己的 ----------
  * 每次抽取都从「剩下的全部可行方案」里等概率挑一套，再取当前这人的那份。
  * 这样：
@@ -543,23 +574,32 @@ function feasibleAssignment(people, gifts, forbid) {
 }
 
 function sampleAssignment(people, gifts, forbid) {
+  const pinned = rulePinned(people, gifts);
+  if (!pinned) return null;   // 指定的礼物已不在池中，无法满足规则
+  if (forbid && pinned[forbid.person] !== undefined && pinned[forbid.person] === forbid.gift) return null;
+
+  const people2 = people.filter(p => pinned[p] === undefined);
+  const usedGifts = new Set(Object.values(pinned));
+  const gifts2 = gifts.filter(g => !usedGifts.has(g));
   const own = ownGiftMap();
-  const n = people.length;
+  const n = people2.length;
   for (let t = 0; t < 5000; t++) {
-    const perm = shuffle(gifts.slice());
+    const perm = shuffle(gifts2.slice());
     let ok = true;
     for (let i = 0; i < n; i++) {
       const g = perm[i];
-      if (g === own[people[i]]) { ok = false; break; }
-      if (forbid && forbid.person === people[i] && forbid.gift === g) { ok = false; break; }
+      if (g === own[people2[i]]) { ok = false; break; }
+      if (forbid && forbid.person === people2[i] && forbid.gift === g) { ok = false; break; }
     }
     if (ok) {
-      const a = {};
-      people.forEach((p, i) => { a[p] = perm[i]; });
+      const a = Object.assign({}, pinned);
+      people2.forEach((p, i) => { a[p] = perm[i]; });
       return a;
     }
   }
-  return feasibleAssignment(people, gifts, forbid);
+  const rest = feasibleAssignment(people2, gifts2, forbid);
+  if (!rest) return null;
+  return Object.assign({}, pinned, rest);
 }
 
 /* ---------- 存取 ---------- */
@@ -648,7 +688,7 @@ function goGate() {
 function goAdmin() {
   ['#home', '#gate', '#draw'].forEach(s => show($(s), false));
   show($('#admin'), true);
-  draft = rows.length ? rows.map(r => ({ ...r })) : [{ name: '', gift: '' }, { name: '', gift: '' }];
+  draft = rows.length ? rows.map(r => ({ ...r })) : defaultDraft();
   renderTable();
   setMsg('#adminErr', '');
   window.scrollTo(0, 0);
